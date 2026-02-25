@@ -1,0 +1,12 @@
+import os
+import requests
+
+# Get your secret from the environment
+api_key = os.getenv('PLANNING_TOOL_API_KEY')
+
+# Call your tool's API (replace with your tool's actual endpoint)
+response = requests.get('https://api.yourtool.com', headers={'Authorization': f'Bearer {api_key}'})
+
+# Save the data to a file in your 'public' folder for Vercel
+with open('public/daily_report.json', 'w') as f:
+    f.write(response.text)
